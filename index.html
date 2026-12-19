@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eesha Inamdar blog</title>
+<meta name="claude:search" content="A personal blog about where finance meets technology and data. The home page lists posts, an about section and a contact form, and each post opens as a long-form article with likes and comments. Soft pastel pink look with blush and lavender accents and cute emojis, like a tech writer's personal site or Medium-style blog.">
+<!-- ===== SETTINGS: fill these in (see README.md) ===== -->
+<script>
+window.BLOG = {
+  // giscus comments + reactions: copy these values from https://giscus.app
+  giscusRepo: "",        // e.g. "eeshainamdar/eeshainamdar.github.io"
+  giscusRepoId: "",      // starts with R_
+  giscusCategory: "Announcements",
+  giscusCategoryId: "",  // starts with DIC_
+  // Formspree contact form: the ID at the end of your form's URL, https://formspree.io/f/XXXXXXXX
+  formspreeId: "",
+  // Your LinkedIn profile URL (optional)
+  linkedin: ""
+};
+</script>
+<!-- ===== end of settings ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffafc,#241722);--ink:light-dark(#3d2433,#f8e8f0);--soft:light-dark(#7d5c6e,#d8b8c8);--pale:light-dark(#fde8f0,#33212f);--line:light-dark(#f6d3e1,#4d3346);--blue:light-dark(#f9cfe0,#4f2d45);--btn:light-dark(#f4a9c7,#e8a0bf);--bink:#3d2433;--acc:light-dark(#b0457a,#f4b3cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+a{color:var(--acc)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+body>header{background:var(--blue);color:var(--ink);padding:14px max(5vw,16px)}
+body>header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-size:20px;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.35);outline:2px solid var(--acc);outline-offset:-2px}
+</style>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home">🌸 Eesha Inamdar</a>
+    <nav aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#writing">Writing</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home-view">
+<style>
+.hero{background:var(--pale);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);margin-bottom:16px}
+.hero p{color:var(--soft);max-width:34em;margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;background:var(--btn);color:var(--bink);text-decoration:none;border-radius:6px;font-weight:600}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.art{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Finance, but make it data 💕</h1>
+      <p>I spent three years testing trading systems in capital markets. Now I'm studying data science at Trinity College Dublin. I write about what I've learned working between the two.</p>
+      <a class="btn" id="latest" href="#writing">Read the latest post ✨</a>
+    </div>
+    <svg class="art" viewBox="0 0 560 400" role="img" aria-label="A trade ticket feeding a Python script that turns rows of data into a chart">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbc4d9"/><stop offset="1" stop-color="#e88fb4"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffe3ee"/></linearGradient>
+      </defs>
+      <ellipse cx="290" cy="372" rx="250" ry="16" fill="#e88fb4" opacity=".12"/>
+      <!-- trade ticket -->
+      <g transform="translate(24 60)">
+        <rect x="6" y="8" width="170" height="220" rx="10" fill="#e88fb4" opacity=".18"/>
+        <rect width="170" height="220" rx="10" fill="url(#g2)" stroke="#f6cfdf"/>
+        <rect width="170" height="44" rx="10" fill="url(#g1)"/>
+        <rect y="30" width="170" height="14" fill="#e88fb4"/>
+        <text x="16" y="28" fill="#3d2433" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="600">Trade ticket</text>
+        <g font-family="Inter,sans-serif" font-size="11" fill="#7a4a60">
+          <text x="16" y="72">Product</text><text x="154" y="72" text-anchor="end" fill="#2a0f1e" font-weight="600">TRS</text>
+          <text x="16" y="100">Notional</text><text x="154" y="100" text-anchor="end" fill="#2a0f1e" font-weight="600">10,000,000</text>
+          <text x="16" y="128">NPV</text><text x="154" y="128" text-anchor="end" fill="#2a0f1e" font-weight="600">?</text>
+          <text x="16" y="156">Accrual</text><text x="154" y="156" text-anchor="end" fill="#2a0f1e" font-weight="600">?</text>
+          <text x="16" y="184">Status</text>
+        </g>
+        <rect x="96" y="172" width="58" height="18" rx="9" fill="#ffe3e3"/><text x="125" y="185" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#b3261e" font-weight="600">Mismatch</text>
+        <line x1="16" y1="82" x2="154" y2="82" stroke="#fadbe7"/><line x1="16" y1="110" x2="154" y2="110" stroke="#fadbe7"/><line x1="16" y1="138" x2="154" y2="138" stroke="#fadbe7"/><line x1="16" y1="166" x2="154" y2="166" stroke="#fadbe7"/>
+      </g>
+      <!-- flow arrow -->
+      <path d="M204 170 C236 170 236 150 262 150" fill="none" stroke="#e88fb4" stroke-width="3" stroke-dasharray="6 6"/>
+      <path d="M258 142 L270 150 L258 158 Z" fill="#e88fb4"/>
+      <!-- python terminal -->
+      <g transform="translate(276 40)">
+        <rect x="6" y="8" width="260" height="150" rx="10" fill="#5b4a6e" opacity=".22"/>
+        <rect width="260" height="150" rx="10" fill="#5b4a6e"/>
+        <rect width="260" height="26" rx="10" fill="#7a6890"/><rect y="16" width="260" height="10" fill="#7a6890"/>
+        <circle cx="16" cy="13" r="4" fill="#ff8a80"/><circle cx="30" cy="13" r="4" fill="#ffd166"/><circle cx="44" cy="13" r="4" fill="#5ee0a0"/>
+        <text x="64" y="17" fill="#e6b8cc" font-family="Inter,sans-serif" font-size="10">reconcile.py</text>
+        <g font-family="ui-monospace,Menlo,monospace" font-size="11">
+          <text x="14" y="50" fill="#ff9ec4">import</text><text x="62" y="50" fill="#fbe9f1">pandas as pd</text>
+          <text x="14" y="70" fill="#fbe9f1">a = pd.read_excel(</text><text x="138" y="70" fill="#9fe6c0">"v14.xlsx"</text><text x="206" y="70" fill="#fbe9f1">)</text>
+          <text x="14" y="90" fill="#fbe9f1">b = pd.read_excel(</text><text x="138" y="90" fill="#9fe6c0">"v16.xlsx"</text><text x="206" y="90" fill="#fbe9f1">)</text>
+          <text x="14" y="110" fill="#fbe9f1">diff = a.compare(b)</text>
+          <text x="14" y="130" fill="#ff9ec4">print</text><text x="52" y="130" fill="#fbe9f1">(diff)</text>
+        </g>
+      </g>
+      <!-- chart card -->
+      <g transform="translate(300 206)">
+        <rect x="6" y="8" width="236" height="140" rx="10" fill="#e88fb4" opacity=".14"/>
+        <rect width="236" height="140" rx="10" fill="url(#g2)" stroke="#f6cfdf"/>
+        <text x="16" y="26" font-family="Space Grotesk,sans-serif" font-size="13" font-weight="600" fill="#2a0f1e">Breaks resolved</text>
+        <line x1="16" y1="122" x2="220" y2="122" stroke="#f6cfdf"/>
+        <g fill="#e88fb4">
+          <rect x="24" y="96" width="22" height="26" rx="3" opacity=".45"/>
+          <rect x="58" y="84" width="22" height="38" rx="3" opacity=".55"/>
+          <rect x="92" y="72" width="22" height="50" rx="3" opacity=".65"/>
+          <rect x="126" y="62" width="22" height="60" rx="3" opacity=".8"/>
+          <rect x="160" y="46" width="22" height="76" rx="3"/>
+          <rect x="194" y="40" width="22" height="82" rx="3"/>
+        </g>
+        <path d="M35 92 L69 80 L103 68 L137 58 L171 42 L205 36" fill="none" stroke="#b79ad6" stroke-width="2.5"/>
+        <circle cx="205" cy="36" r="4" fill="#b79ad6"/>
+      </g>
+      <path d="M406 186 L406 200" stroke="#e88fb4" stroke-width="3" stroke-dasharray="4 4"/>
+    </svg>
+  </div>
+</section>
+
+<style>
+.sec h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:20px}
+.post{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;padding:28px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.post h3{font-size:clamp(22px,2.6vw,30px);margin:6px 0 10px;color:var(--ink)}
+.post p{margin:0;color:var(--soft);max-width:42em}
+.meta{font-size:14px;color:var(--soft)}
+.post .go{color:var(--acc);font-weight:600;white-space:nowrap}
+.post:hover h3,.post:focus-visible h3{color:var(--acc)}
+.post:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+@media(max-width:640px){.post{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="writing" class="band sec">
+  <div class="wrap">
+    <h2>Writing 📝</h2>
+    <div id="posts"><p class="meta">Loading posts…</p></div>
+  </div>
+</section>
+
+<style>
+.about{background:var(--blue);color:var(--ink)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px)}
+.about h2{font-size:clamp(26px,3.4vw,36px)}
+.about p{margin:0 0 14px;max-width:40em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:20px}
+.facts div{background:rgba(255,255,255,.4);border-radius:8px;padding:14px 16px}
+.facts b{display:block;font-family:"Space Grotesk",sans-serif;font-size:20px}
+.facts span{font-size:14px;opacity:.85}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about" class="band about">
+  <div class="wrap">
+    <h2>About me 🎀</h2>
+    <div>
+      <p>I'm Eesha, an MSc Computer Science (Data Science) student at Trinity College Dublin. Before that, I was an Analyst at CLSA in Pune, working on the middle and back office side of trading: testing releases, validating trade data with SQL and automating checks in Python.</p>
+      <p>This blog is where I write about finance, technology and the data that connects them.<span class="li-wrap" hidden> Find me on <a class="li" href="#">LinkedIn</a>.</span></p>
+      <div class="facts">
+        <div><b>📈 3 years</b><span>Capital markets technology</span></div>
+        <div><b>🎓 MSc</b><span>Data Science, Trinity College Dublin</span></div>
+        <div><b>💻 Everyday tools</b><span>Python, SQL, pandas, Selenium, Linux, Git, Jira</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px)}
+.contact h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}
+.contact p{color:var(--soft);margin:0 0 12px}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,textarea{font:inherit;font-size:16px;font-weight:400;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:140px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+button.btn{border:0;cursor:pointer;font:inherit;font-weight:600;justify-self:start}
+button.btn:disabled{opacity:.6;cursor:wait}
+.status{font-size:15px;margin:0}
+.hp{position:absolute;left:-9999px}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contact" class="band contact">
+  <div class="wrap">
+    <div>
+      <h2>Say hello 💌</h2>
+      <p>Questions about finance, data or the move to Dublin? Want to swap stories? Send me a message and I'll reply by email.</p>
+    </div>
+    <form id="cform">
+      <div class="two">
+        <label for="cname">Name<input id="cname" name="name" autocomplete="name" required></label>
+        <label for="cemail">Email<input id="cemail" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label for="cmsg">Message<textarea id="cmsg" name="message" required></textarea></label>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit" id="csend">Send message ✨</button>
+      <p class="status" id="cstatus" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<article id="post-view" hidden>
+<style>
+.phead{background:var(--pale);border-bottom:1px solid var(--line)}
+.phead .wrap,.pbody{max-width:720px;margin:0 auto}
+.back{display:inline-flex;min-height:44px;align-items:center;font-weight:600;text-decoration:none;margin-bottom:12px}
+.phead h1{font-size:clamp(32px,5vw,48px);margin:8px 0 14px}
+.phead .lede{color:var(--soft);font-size:19px;margin:0 0 14px}
+.pbody h2{font-size:clamp(22px,2.8vw,28px);margin:44px 0 14px}
+.pbody p{margin:0 0 18px}
+.pbody ol{padding-left:1.3em;margin:0 0 18px}
+.pbody li{margin-bottom:12px}
+.pbody li strong{font-family:"Space Grotesk",sans-serif;font-weight:600}
+.pbody blockquote{border-left:4px solid var(--btn);background:var(--pale);padding:4px 20px;border-radius:0 8px 8px 0;margin:0 0 18px}
+.comments{margin-top:48px;padding-top:24px;border-top:2px solid var(--ink)}
+.comments h2{margin-top:0}
+.comments .meta{margin:8px 0 20px}
+.callout{border-left:4px solid var(--btn);background:var(--pale);padding:16px 20px;border-radius:0 8px 8px 0;margin:0 0 18px}
+.share{margin-top:32px;padding-top:24px;border-top:2px solid var(--ink);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.share button{font:inherit;font-size:15px;min-height:44px;padding:8px 18px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.share button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+<header class="phead band" style="background:var(--pale);color:var(--ink);padding-block:clamp(28px,4vw,56px)">
+  <div class="wrap">
+    <a class="back" href="#home">← All posts</a>
+    <div class="meta">Eesha Inamdar · <span id="pdate"></span> · <span id="prt"></span></div>
+    <h1 id="ptitle"></h1>
+    <p class="lede" id="plede"></p>
+  </div>
+</header>
+<div class="band">
+<div class="pbody">
+<div id="body"></div>
+
+<section class="comments" aria-labelledby="ctitle">
+  <h2 id="ctitle">Likes &amp; comments 💗</h2>
+  <p class="meta">React with ❤️, 👍 or 🎉, or leave a comment. You'll need a free GitHub account to join in.</p>
+  <div id="giscus"></div>
+</section>
+
+<div class="share">
+  <button id="copy" type="button">Copy link to this post</button>
+  <a class="back" href="#home" style="margin:0">← Back to all posts</a>
+</div>
+</div>
+</div>
+</article>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span>© 2026 Eesha Inamdar · Dublin 🌸</span>
+    <span>Finance, technology and data 💗<span class="li-wrap" hidden> · <a class="li" href="#">LinkedIn</a></span></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+{
+  const C = window.BLOG || {};
+  const $ = id => document.getElementById(id);
+  const home = $('home-view'), post = $('post-view');
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString('en-IE', { day: 'numeric', month: 'long', year: 'numeric' });
+  const mins = text => Math.max(1, Math.round(text.trim().split(/\s+/).length / 220)) + ' min read';
+  const homeIds = ['home', 'writing', 'about', 'contact'];
+  const cache = {};
+  let posts = [];
+
+  // LinkedIn links appear only once a URL is set
+  if (C.linkedin) document.querySelectorAll('.li-wrap').forEach(w => { w.hidden = false; w.querySelector('a').href = C.linkedin; });
+
+  const getMd = async slug => {
+    if (!cache[slug]) {
+      const r = await fetch('posts/' + encodeURIComponent(slug) + '.md');
+      if (!r.ok) throw new Error('missing');
+      cache[slug] = await r.text();
+    }
+    return cache[slug];
+  };
+
+  const renderList = async () => {
+    if (!posts.length) return;
+    $('latest').href = '#' + posts[0].slug;
+    const rows = await Promise.all(posts.map(async p => {
+      let rt = '';
+      try { rt = ' · ' + mins(await getMd(p.slug)); } catch (e) {}
+      return `<a class="post" href="#${esc(p.slug)}">
+        <div>
+          <div class="meta">${esc(fmt(p.date) + rt)}</div>
+          <h3>${esc(p.title)}</h3>
+          <p>${esc(p.summary || '')}</p>
+        </div>
+        <span class="go">Read post →</span>
+      </a>`;
+    }));
+    $('posts').innerHTML = rows.join('');
+  };
+
+  const loadComments = slug => {
+    const box = $('giscus');
+    box.innerHTML = '';
+    if (!C.giscusRepo || !C.giscusRepoId || !C.giscusCategoryId) {
+      box.innerHTML = '<p class="meta">Likes and comments will appear here once giscus is set up.</p>';
+      return;
+    }
+    const root = document.documentElement.dataset.theme;
+    const dark = root === 'dark' || (!root && matchMedia('(prefers-color-scheme: dark)').matches);
+    const s = document.createElement('script');
+    const attrs = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': C.giscusRepo,
+      'data-repo-id': C.giscusRepoId,
+      'data-category': C.giscusCategory || 'Announcements',
+      'data-category-id': C.giscusCategoryId,
+      'data-mapping': 'specific',
+      'data-term': slug,
+      'data-strict': '1',
+      'data-reactions-enabled': '1',
+      'data-emit-metadata': '0',
+      'data-input-position': 'top',
+      'data-theme': dark ? 'dark_dimmed' : 'light',
+      'data-lang': 'en',
+      'data-loading': 'lazy',
+      crossorigin: 'anonymous'
+    };
+    Object.entries(attrs).forEach(([k, v]) => s.setAttribute(k, v));
+    s.async = true;
+    box.appendChild(s);
+  };
+
+  const showPost = async p => {
+    home.hidden = true;
+    post.hidden = false;
+    window.scrollTo(0, 0);
+    document.title = p.title;
+    $('ptitle').textContent = p.title;
+    $('plede').textContent = p.summary || '';
+    $('pdate').textContent = fmt(p.date);
+    $('prt').textContent = '';
+    $('body').innerHTML = '<p class="meta">Loading…</p>';
+    try {
+      const md = await getMd(p.slug);
+      $('body').innerHTML = window.marked ? marked.parse(md) : '<pre>' + esc(md) + '</pre>';
+      $('prt').textContent = mins(md);
+    } catch (e) {
+      $('body').innerHTML = '<p>Sorry, this post could not be loaded.</p>';
+    }
+    loadComments(p.slug);
+  };
+
+  const route = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const p = posts.find(x => x.slug === h);
+    if (p) { showPost(p); return; }
+    post.hidden = true;
+    home.hidden = false;
+    document.title = 'Eesha Inamdar blog';
+    const t = h && homeIds.includes(h) && h !== 'home' ? $(h) : null;
+    if (t) t.scrollIntoView(); else window.scrollTo(0, 0);
+  };
+
+  addEventListener('hashchange', route);
+
+  fetch('posts.json')
+    .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+    .then(list => {
+      posts = list.slice().sort((a, b) => b.date.localeCompare(a.date));
+      if (!posts.length) $('posts').innerHTML = '<p class="meta">No posts yet.</p>';
+    })
+    .catch(() => {
+      $('posts').innerHTML = '<p class="meta">Posts could not be loaded. If you opened this file straight from your computer, view it on your hosted site instead.</p>';
+    })
+    .then(() => { renderList(); route(); });
+
+  // Copy link button
+  const btn = $('copy');
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); btn.textContent = 'Link copied'; }
+    catch (e) { btn.textContent = 'Copy failed'; }
+    setTimeout(() => { btn.textContent = 'Copy link to this post'; }, 2000);
+  });
+
+  // Contact form (Formspree)
+  const form = $('cform'), status = $('cstatus'), send = $('csend');
+  if (!C.formspreeId) status.textContent = 'The contact form will work once Formspree is set up.';
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!C.formspreeId) { status.textContent = 'The contact form is not set up yet.'; return; }
+    send.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const r = await fetch('https://formspree.io/f/' + encodeURIComponent(C.formspreeId), {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      });
+      if (!r.ok) throw new Error();
+      form.reset();
+      status.textContent = 'Thank you! Your message is on its way 💗';
+    } catch (err) {
+      status.textContent = "Sorry, that didn't send. Please try again in a moment.";
+    } finally {
+      send.disabled = false;
+    }
+  });
+}
+</script>
+</body>
+</html>
